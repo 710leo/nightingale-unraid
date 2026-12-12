@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CommunityApplications>
+  <Profile>Unraid template for Nightingale (n9e), maintained by 710leo. Report installation issues at https://github.com/710leo/nightingale-unraid/issues and application issues at https://github.com/ccfos/nightingale/issues.</Profile>
+  <Icon>https://n9e.io/img/favicon.png</Icon>
+  <WebPage>https://github.com/710leo/nightingale-unraid</WebPage>
+</CommunityApplications>

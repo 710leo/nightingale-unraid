@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Container version="2">
+  <Name>nightingale</Name>
+  <Repository>flashcatcloud/nightingale:9.4.0</Repository>
+  <Registry>https://hub.docker.com/r/flashcatcloud/nightingale</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/710leo/nightingale-unraid/issues</Support>
+  <Project>https://github.com/ccfos/nightingale</Project>
+  <Overview>Nightingale (n9e) provides open-source alerting for your existing stack. Connect Prometheus, Loki, Elasticsearch or SQL databases, manage alert rules and route notifications. The single-node template stores SQLite and time-series data in appdata. Install on a trusted LAN and change the initial root password immediately.</Overview>
+  <Category>Tools:System</Category>
+  <WebUI>http://[IP]:[PORT:17000]/</WebUI>
+  <Icon>https://n9e.io/img/favicon.png</Icon>
+  <TemplateURL>https://raw.githubusercontent.com/710leo/nightingale-unraid/main/templates/nightingale.xml</TemplateURL>
+  <ReadMe>https://github.com/710leo/nightingale-unraid#first-login</ReadMe>
+  <ExtraSearchTerms>n9e monitoring alerts prometheus metrics logs</ExtraSearchTerms>
+  <License>Apache-2.0</License>
+  <Screenshot>https://n9e.io/img/step-alert-en.webp</Screenshot>
+  <Screenshot>https://n9e.io/img/docs/alerting/rule-edit.webp</Screenshot>
+  <PostArgs>sh -ec 'sed -i "s|^DSN = .*|DSN = \"data/n9e.db\"|;s/^PProf = true/PProf = false/;s/^ExposeMetrics = true/ExposeMetrics = false/" etc/config.toml; exec /app/n9e'</PostArgs>
+  <Config Name="Web UI" Target="17000" Default="17000" Mode="tcp" Description="Web interface and API. Keep this port on a trusted network." Type="Port" Display="always" Required="true" Mask="false">17000</Config>
+  <Config Name="Appdata" Target="/app/data" Default="/mnt/user/appdata/nightingale" Mode="rw" Description="SQLite database and time-series data." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/nightingale</Config>
+</Container>
